@@ -13,6 +13,7 @@
       --muted: #59636e;
       --border: #d1d9e0;
       --accent: #0969da;
+      --subtle: #f0f3f6;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -22,49 +23,55 @@
         --muted: #9198a1;
         --border: #30363d;
         --accent: #58a6ff;
+        --subtle: #1c2128;
       }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+      padding: 40px 20px;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
                    "Microsoft YaHei", sans-serif;
-      line-height: 1.7;
+      line-height: 1.75;
     }
     main {
       width: 100%;
-      max-width: 640px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .hero {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 48px 40px;
+      padding: 44px 40px;
     }
     .tag {
       display: inline-block;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--accent);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 2px 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     h1 {
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       font-size: 32px;
       font-weight: 600;
       letter-spacing: -0.02em;
     }
-    p {
-      margin: 0 0 16px;
+    .lead {
+      margin: 0 0 12px;
+      font-size: 17px;
+      color: var(--text);
+    }
+    .muted {
+      margin: 0;
       color: var(--muted);
-      font-size: 16px;
+      font-size: 15px;
     }
     .links {
       display: flex;
@@ -72,7 +79,7 @@
       gap: 12px;
       margin-top: 28px;
     }
-    a {
+    a.btn {
       display: inline-block;
       text-decoration: none;
       font-size: 14px;
@@ -83,44 +90,124 @@
       color: var(--text);
       transition: border-color 0.15s, color 0.15s;
     }
-    a:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    a.primary {
+    a.btn:hover { border-color: var(--accent); color: var(--accent); }
+    a.btn.primary {
       background: var(--accent);
       border-color: var(--accent);
       color: #ffffff;
     }
-    a.primary:hover { opacity: 0.9; color: #ffffff; }
-    footer {
-      margin-top: 36px;
-      padding-top: 20px;
+    a.btn.primary:hover { opacity: 0.9; color: #ffffff; }
+    section {
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 40px;
+    }
+    h2 {
+      margin: 0 0 18px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .item {
+      padding: 14px 0;
       border-top: 1px solid var(--border);
+    }
+    .item:first-of-type { border-top: none; padding-top: 0; }
+    .item:last-of-type { padding-bottom: 0; }
+    .item-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .item-title a { color: var(--accent); text-decoration: none; }
+    .item-title a:hover { text-decoration: underline; }
+    .pill {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+      background: var(--subtle);
+      border-radius: 999px;
+      padding: 1px 9px;
+    }
+    .item p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    li + li { margin-top: 6px; }
+    footer {
+      margin-top: 24px;
+      text-align: center;
       font-size: 13px;
       color: var(--muted);
     }
     code {
       font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
       font-size: 12px;
-      background: var(--bg);
+      background: var(--subtle);
       padding: 2px 6px;
       border-radius: 4px;
+    }
+    @media (max-width: 560px) {
+      .hero, section { padding: 28px 22px; }
+      h1 { font-size: 26px; }
     }
   </style>
 </head>
 <body>
   <main>
-    <span class="tag">GitHub Pages</span>
-    <h1>你好，我是 lbw-070508</h1>
-    <p>这是我的个人主页，由 GitHub Pages 免费托管。</p>
-    <p>我正在学习 Git 与 GitHub，从第一次提交、分支与拉取请求，一路走到把网页发布上线。</p>
-    <div class="links">
-      <a class="primary" href="https://github.com/lbw-070508" target="_blank" rel="noopener">查看我的 GitHub 主页</a>
-      <a href="https://github.com/lbw-070508/hello-github" target="_blank" rel="noopener">我的第一个仓库</a>
+    <div class="hero">
+      <span class="tag">GitHub Pages</span>
+      <!-- 把下面的名字和简介改成你自己的 -->
+      <h1>你好，我是 lbw-070508</h1>
+      <p class="lead">正在学习 Git 与 GitHub，把每一行改动都认真记录下来。</p>
+      <p class="muted">这个站点由 GitHub Pages 免费托管，是我上手网页发布的第一份作品。</p>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/lbw-070508" target="_blank" rel="noopener">我的 GitHub 主页</a>
+        <a class="btn" href="https://github.com/lbw-070508/hello-github" target="_blank" rel="noopener">第一个仓库</a>
+      </div>
     </div>
+
+    <section>
+      <h2>我的仓库</h2>
+      <div class="item">
+        <div class="item-title">
+          <a href="https://github.com/lbw-070508/hello-github" target="_blank" rel="noopener">hello-github</a>
+          <span class="pill">练习</span>
+        </div>
+        <p>第一次提交、分支、拉取请求与合并都发生在这里，是我 Git 入门的起点。</p>
+      </div>
+      <div class="item">
+        <div class="item-title">
+          <a href="https://github.com/lbw-070508/lbw-070508.github.io" target="_blank" rel="noopener">lbw-070508.github.io</a>
+          <span class="pill">个人主页</span>
+        </div>
+        <p>你现在看到的这个网站，改改 <code>index.html</code> 再推送就能更新。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>已掌握的流程</h2>
+      <ul>
+        <li>安装配置 Git 与 GitHub Desktop，完成账号授权</li>
+        <li>Commit（提交）与 Push（推送），把本地改动同步到云端</li>
+        <li>Branch（分支）、Pull Request（拉取请求）与 Merge（合并）</li>
+        <li>GitHub Pages（网页托管），把仓库发布成可访问的网站</li>
+      </ul>
+    </section>
+
     <footer>
-      想修改这个页面？编辑仓库里的 <code>index.html</code>，提交并推送即可自动更新。
+      想改成自己的介绍？编辑 <code>index.html</code>，提交并推送即可自动更新。
     </footer>
   </main>
 </body>
